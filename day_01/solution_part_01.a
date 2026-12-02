@@ -1,0 +1,14 @@
+$mode ascii
+
+lines := sys.readmat{'day_01/data'}
+data := `int ? (_sfi@1) lines 
+
+counts := (1 + max/ data) rho 0
+(index := #data) do { counts[data[index]] := 1 + counts[data[index]]; }
+
+top := 3 take dng counts
+
+result := */ top
+result
+
+$exit

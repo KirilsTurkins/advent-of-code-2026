@@ -1,0 +1,17 @@
+$mode ascii
+
+lines := sys.readmat{'day_01/data'}
+data := `int ? (_sfi@1) lines 
+
+counts := (1 + max/ data) rho 0
+(index := #data) do { counts[data[index]] := 1 + counts[data[index]]; }
+
+order := upg counts
+order := (counts[order] > 0) / order
+
+top := 3 take order
+
+result := */ top
+result
+
+$exit
