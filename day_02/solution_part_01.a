@@ -1,0 +1,16 @@
+$mode ascii
+
+input := (sys.readmat{'day_02/data'})[0]
+path := 'roygbv'
+
+steps := 0
+position := 0
+
+(index := #input) do {
+    steps := steps + 1 + (6 | ((path iota input[index]) - (position + 1)));
+    position := path iota input[index];
+}
+
+steps
+
+$exit
