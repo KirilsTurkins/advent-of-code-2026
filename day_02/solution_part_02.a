@@ -1,0 +1,30 @@
+$mode ascii
+
+input := (sys.readmat{'day_02/data'})[0]
+path := 'roygbv'
+
+counts := 0 0 0 0 0 0
+target := 0
+
+(index := #input) do {
+    target := path iota input[index];
+    counts[target] := counts[target] + 1;
+}
+
+steps := 0
+position := 0
+order := 0 0 0 0 0 0
+possible := 0
+
+(index := #input) do {
+    order := 6 | (position - iota 6);
+    possible := order[(counts[order] > 0) iota 1];
+    steps := steps + 1 + (6 | (possible - (position + 1)));
+    counts[possible] := counts[possible] - 1;
+
+    position := possible;
+}
+
+steps
+
+$exit
