@@ -1,0 +1,15 @@
+HOW TO SQUARES forest:
+    PUT 0 IN total
+    FOR top IN {1..#forest}:
+        PUT forest[top] IN row
+        FOR column IN {1..#row}:
+            IF row item column = "#":
+                FOR across IN {1..min {(#row)-column; (#forest)-top}}:
+                    FOR down IN {0..min {column-1; (#forest)-top-across}}:
+                        IF forest[top+down] item (column+across) = "#":
+                            IF forest[top+across] item (column-down) = "#":
+                                IF forest[top+down+across] item (column+across-down) = "#":
+                                    PUT total+1 IN total
+    WRITE total /
+
+SQUARES trees

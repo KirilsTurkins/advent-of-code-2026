@@ -1,1 +1,2 @@
 *.a linguist-language=APL linguist-detectable
+*.abc linguist-language=QuickBASIC linguist-detectable
